@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Ramadhan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #0d3b2e, #051f18);
+    color:#fff;
+    min-height:100vh;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:28px;
+    font-weight:700;
+    color:#eafff5;
+}
+
+.header p{
+    font-size:14px;
+    color:#b7f5dd;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 40px rgba(0,255,170,0.15);
+}
+
+.section{
+    margin-bottom:25px;
+    padding:15px;
+    background:rgba(255,255,255,0.07);
+    border-radius:15px;
+}
+
+.section h3{
+    margin-bottom:10px;
+    font-weight:600;
+    color:#9fffd8;
+}
+
+label{
+    display:block;
+    margin:6px 0;
+    cursor:pointer;
+}
+
+input[type="text"], textarea, select{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    margin-top:6px;
+    background:#eafff5;
+    color:#064420;
+    font-size:14px;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+input[type="checkbox"]{
+    transform:scale(1.2);
+    margin-right:8px;
+    accent-color:#00ff99;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#00c27a;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ff99;
+    color:#064420;
+}
+
+.day-nav{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.moon{
+    position:fixed;
+    top:30px;
+    right:30px;
+    width:80px;
+    height:80px;
+    background:radial-gradient(circle at 30% 30%, #fff, #d4fff2);
+    border-radius:50%;
+    box-shadow:0 0 30px #ffffff;
+}
+
+.lantern{
+    position:fixed;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:6px;
+    height:80px;
+    background:#ccc;
+}
+.lantern::after{
+    content:"";
+    position:absolute;
+    bottom:-20px;
+    left:-10px;
+    width:25px;
+    height:30px;
+    background:#00ff99;
+    border-radius:8px;
+    box-shadow:0 0 20px #00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="lantern"></div>
+
+<div class="header">
+    <h1>🌙 Agenda Ramadhan 30 Hari</h1>
+    <p>Catat ibadah dan ceramahmu setiap hari</p>
+</div>
+
+<div class="container">
+
+<div class="day-nav">
+    Pilih Hari:
+    <select id="daySelect"></select>
+</div>
+
+<div class="section">
+    <h3>Sholat Fardhu yang telah dikerjakan</h3>
+    <label><input type="checkbox" id="subuh"> Subuh</label>
+    <label><input type="checkbox" id="dzuhur"> Dzuhur</label>
+    <label><input type="checkbox" id="ashar"> Ashar</label>
+    <label><input type="checkbox" id="maghrib"> Maghrib</label>
+    <label><input type="checkbox" id="isya"> Isya</label>
+</div>
+
+<div class="section">
+    <h3>Sholat Sunnah yang telah dikerjakan</h3>
+    <input type="text" id="sunah1" placeholder="Sholat sunnah 1">
+    <input type="text" id="sunah2" placeholder="Sholat sunnah 2">
+    <input type="text" id="sunah3" placeholder="Sholat sunnah 3">
+    <input type="text" id="sunah4" placeholder="Sholat sunnah 4">
+    <input type="text" id="sunah5" placeholder="Sholat sunnah 5">
+</div>
+
+<div class="section">
+  <h3>kegiatan yang dilakukan selama bulan ramadhan</h3>
+    <label><input type="checkbox" id="puasa"> Puasa</label>
+    <label><input type="checkbox" id="berbagi"> Berbagi</label>
+</div>
+
+<div class="section">
+    <h3>Informasi Masjid</h3>
+    <input type="text" id="masjid" placeholder="Nama Masjid / Mushola">
+    <input type="text" id="imam" placeholder="Nama Imam">
+    <input type="text" id="penceramah" placeholder="Nama Ustad Penceramah">
+</div>
+
+<div class="section">
+    <h3>Inti Ceramah</h3>
+    <textarea id="intiCeramah" placeholder="Ringkasan inti ceramah"></textarea>
+</div>
+
+<div class="section">
+    <h3>Isi Ceramah</h3>
+    <textarea id="isiCeramah" placeholder="Tulis atau gunakan voice"></textarea>
+    <button onclick="startVoice()">🎤 Mulai Voice</button>
+</div>
+
+<div class="section">
+    <button onclick="saveData()">💾 Simpan</button>
+</div>
+
+</div>
+
+<script>
+const daySelect = document.getElementById("daySelect");
+for(let i=1;i<=30;i++){
+    let opt = document.createElement("option");
+    opt.value = i;
+    opt.text = "Hari " + i;
+    daySelect.appendChild(opt);
+}
+
+daySelect.addEventListener("change", loadData);
+
+function saveData(){
+    const day = daySelect.value;
+    const data = {
+        subuh:subuh.checked,
+        dzuhur:dzuhur.checked,
+        ashar:ashar.checked,
+        maghrib:maghrib.checked,
+        isya:isya.checked,
+        sunah1:sunah1.value,
+        sunah2:sunah2.value,
+        sunah3:sunah3.value,
+        sunah4:sunah4.value,
+        sunah5:sunah5.value,
+        puasa:puasa.checked,
+        berbagi:berbagi.checked,
+        masjid:masjid.value,
+        imam:imam.value,
+        penceramah:penceramah.value,
+        intiCeramah:intiCeramah.value,
+        isiCeramah:isiCeramah.value
+    };
+    localStorage.setItem("ramadhan_"+day, JSON.stringify(data));
+    alert("Data hari "+day+" disimpan!");
+}
+
+function loadData(){
+    const day = daySelect.value;
+    const data = JSON.parse(localStorage.getItem("ramadhan_"+day));
+    if(!data) return;
+
+    subuh.checked=data.subuh;
+    dzuhur.checked=data.dzuhur;
+    ashar.checked=data.ashar;
+    maghrib.checked=data.maghrib;
+    isya.checked=data.isya;
+    sunah1.value=data.sunah1;
+    sunah2.value=data.sunah2;
+    sunah3.value=data.sunah3;
+    sunah4.value=data.sunah4;
+    sunah5.value=data.sunah5;
+    puasa.checked=data.puasa;
+    berbagi.checked=data.berbagi;
+    masjid.value=data.masjid;
+    imam.value=data.imam;
+    penceramah.value=data.penceramah;
+    intiCeramah.value=data.intiCeramah;
+    isiCeramah.value=data.isiCeramah;
+}
+
+function startVoice(){
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Browser tidak support voice recognition.");
+        return;
+    }
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "id-ID";
+    recognition.start();
+    recognition.onresult = function(event){
+        document.getElementById("isiCeramah").value += " " + event.results[0][0].transcript;
+    }
+}
+</script>
+
+</body>
+</html>
